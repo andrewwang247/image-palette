@@ -10,10 +10,10 @@ Usage: main.py [OPTIONS]
   Extract color palette from provided image.
 
 Options:
-  -i, --image_path FILE         Path to image file.  [required]
+  -i, --image FILE              Path to image file.  [required]
   -c, --clusters INTEGER RANGE  Number of palette colors. Automatic if not
                                 set.  [1<=x<=10]
-  -o, --output_file FILENAME    Path to output html.
+  -o, --output FILENAME         Where to write output html.
   -v, --verbose                 Displays application logs if set.
   --help                        Show this message and exit.
 ```
@@ -24,7 +24,7 @@ Options:
 2. Typically, raster images use RGB to represent pixel values. We transform to the [Oklab color space](https://en.wikipedia.org/wiki/Oklab_color_space) for improved perceptual uniformity when generating the palette. The output is converted back into RGB for compatibility.
 3. We use [K-means clustering](https://en.wikipedia.org/wiki/K-means_clustering) on the Oklab pixel values. The cluster means correspond to the image's representative palette colors. The relative frequency of labels assigned to each mean correspond to the color's prevalence.
 4. If the number of colors / clusters is not specified, we use the [elbow method](https://en.wikipedia.org/wiki/Elbow_method_\(clustering\)) to find the optimal quantity between 3 and 8, inclusive.
-5. If an output file is specified, we generate a webpage from a Jinja template. The webpage displays the image and a preview of the palette colors alongside their hex codes and prevalence.
+5. If `output` is specified, we generate a webpage from a Jinja template. The webpage displays the image and a preview of the palette colors alongside their hex codes and prevalence.
 
 ## Testing
 

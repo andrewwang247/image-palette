@@ -8,17 +8,17 @@ from pathlib import Path
 from typing import TextIO
 
 from click import File, IntRange, command, option
-from click import Path as cPath
+from click import Path as fPath
 
 from src import Clustering, Display, Pixels
 
 
 @command()
 @option(
-    "--image_path",
+    "--image",
     "-i",
     required=True,
-    type=cPath(
+    type=fPath(
         exists=True, file_okay=True, dir_okay=False, readable=True, path_type=Path
     ),
     help="Path to image file.",
@@ -32,11 +32,11 @@ from src import Clustering, Display, Pixels
     help="Number of palette colors. Automatic if not set.",
 )
 @option(
-    "--output_file",
+    "--output",
     "-o",
     required=False,
     type=File("w", encoding="UTF-8"),
-    help="Path to output html.",
+    help="Where to write output html.",
 )
 @option(
     "--verbose",
@@ -46,18 +46,20 @@ from src import Clustering, Display, Pixels
     help="Displays application logs if set.",
 )
 def main(
-    image_path: Path, clusters: int | None, output_file: TextIO | None, *, verbose: bool
+    image: Path, clusters: int | None, output: TextIO | None, *, verbose: bool
 ) -> None:
     """Extract color palette from provided image."""
     logging.basicConfig(level=logging.INFO if verbose else logging.WARNING)
-    clustering = Clustering(Pixels(image_path).as_ok_lab(), verbose=verbose)
+    clustering = Clustering(Pixels(image).as_ok_lab(), verbose=verbose)
     num_colors = clusters or clustering.cluster_count()
     df = clustering.compute_palette(num_colors)
-    print(df.to_string(index=False))
-    if output_file:
+    if output:
         display = Display()
-        html = display.render_page(image_path, df)
-        output_file.write(html)
+        html = display.render_page(image, df)
+        output.write(html)
+    else:
+        # Do not print if outputting to HTML. Allows piping to stdout.
+        print(df.to_string(index=False))
 
 
 if __name__ == "__main__":

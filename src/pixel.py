@@ -25,11 +25,11 @@ type FloatGrid = np.ndarray[tuple[int, int], np.dtype[np.floating[Any]]]
 class Pixels:
     """Image conversion between sRGB and OkLAB."""
 
-    def __init__(self, fpath: Path) -> None:
+    def __init__(self, img_path: Path) -> None:
         """Import image file from path and downsize."""
-        logger.info("Opening image file %s", fpath)
-        assert fpath.is_file(), f"Path {fpath} is not a file."
-        self.img = Image.open(fpath)
+        logger.info("Opening image file %s", img_path)
+        assert img_path.is_file(), f"Path {img_path} is not a file."
+        self.img = Image.open(img_path)
         logger.info("Before resampling: %d x %d px", self.img.width, self.img.height)
         self.img.thumbnail(_MAX_DIM, Image.Resampling.LANCZOS)
         logger.info("After resampling: %d x %d px", self.img.width, self.img.height)
