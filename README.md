@@ -32,4 +32,4 @@ Unit tests cover the elbow method and palette clustering for all provided images
 
 ## Acknowledgements
 
-This project was inspired by [Lokesh Dhakar's](https://lokeshdhakar.com/) and his [Color Thief](https://lokeshdhakar.com/projects/color-thief/) npm package. Our version uses K-means clustering rather than [median cut](https://en.wikipedia.org/wiki/Median_cut). All photos in the `images` directory are &copy; 2026 Andrew Wang. Licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+This project was inspired by [Lokesh Dhakar](https://lokeshdhakar.com/) and his [Color Thief](https://lokeshdhakar.com/projects/color-thief/) npm package. Our version uses K-means clustering rather than [median cut](https://en.wikipedia.org/wiki/Median_cut). All photos in the `images` directory are &copy; 2026 Andrew Wang. Licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
